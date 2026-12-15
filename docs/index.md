@@ -69,4 +69,4 @@ Codex SDK is the raw protocol layer: typed JSON-RPC, transports, and executable 
 [agent-ui-sdk](https://github.com/Korus-Dev/agent-ui-sdk) adds Vue conversation components and Electron integration.
 :::
 
-This is an independently maintained SDK, separate from OpenAI's official SDKs. The generated protocol targets **codex-cli 0.167.0**; the running server determines which features are available.
+This is an independently maintained SDK, separate from OpenAI's official SDKs. The generated protocol targets **codex-cli 0.177.4**; the running server determines which features are available.

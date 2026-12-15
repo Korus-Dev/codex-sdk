@@ -26,7 +26,7 @@ Notifications can arrive before the `turn/start` response, and several threads c
 
 ## A method is unavailable
 
-Check `codexSchemaCliVersion` and the running CLI version. The package's generated types describe `codex-cli 0.167.0`, including experimental APIs. Enable experimental capabilities in `initialize` when needed; runtime configuration, authentication, and server version still control availability.
+Check `codexSchemaCliVersion` and the running CLI version. The package's generated types describe `codex-cli 0.177.4`, including experimental APIs. Enable experimental capabilities in `initialize` when needed; runtime configuration, authentication, and server version still control availability.
 
 ## The Unix socket does not connect
 

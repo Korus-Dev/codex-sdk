@@ -9,8 +9,6 @@ import type { ChatgptAuthTokensRefreshParams } from "./generated/v2/ChatgptAuthT
 import type { ChatgptAuthTokensRefreshResponse } from "./generated/v2/ChatgptAuthTokensRefreshResponse";
 import type { CommandExecutionRequestApprovalParams } from "./generated/v2/CommandExecutionRequestApprovalParams";
 import type { CommandExecutionRequestApprovalResponse } from "./generated/v2/CommandExecutionRequestApprovalResponse";
-import type { CurrentTimeReadParams } from "./generated/v2/CurrentTimeReadParams";
-import type { CurrentTimeReadResponse } from "./generated/v2/CurrentTimeReadResponse";
 import type { DynamicToolCallParams } from "./generated/v2/DynamicToolCallParams";
 import type { DynamicToolCallResponse } from "./generated/v2/DynamicToolCallResponse";
 import type { FileChangeRequestApprovalParams } from "./generated/v2/FileChangeRequestApprovalParams";
@@ -31,7 +29,6 @@ export interface CodexServerRequestMethodMap {
   "item/tool/call": { params: DynamicToolCallParams; result: DynamicToolCallResponse };
   "account/chatgptAuthTokens/refresh": { params: ChatgptAuthTokensRefreshParams; result: ChatgptAuthTokensRefreshResponse };
   "attestation/generate": { params: AttestationGenerateParams; result: AttestationGenerateResponse };
-  "currentTime/read": { params: CurrentTimeReadParams; result: CurrentTimeReadResponse };
   "applyPatchApproval": { params: ApplyPatchApprovalParams; result: ApplyPatchApprovalResponse };
   "execCommandApproval": { params: ExecCommandApprovalParams; result: ExecCommandApprovalResponse };
 }

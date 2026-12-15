@@ -44,5 +44,5 @@ jobs:
           cache: npm
       - run: npm ci --ignore-scripts
       - name: Provision isolated pinned CLI
-        run: npm install --prefix "$RUNNER_TEMP/codex-cli" --no-save @openai/codex@0.167.0
+        run: npm install --prefix "$RUNNER_TEMP/codex-cli" --no-save @openai/codex@0.177.4
       - run: npm run check:schema -- --codex "$RUNNER_TEMP/codex-cli/node_modules/.bin/codex"

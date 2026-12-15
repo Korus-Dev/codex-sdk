@@ -52,7 +52,7 @@ jobs:
 
       - name: Check pinned schema
         run: |
-          npm install --prefix "$RUNNER_TEMP/codex-cli" --no-save @openai/codex@0.167.0
+          npm install --prefix "$RUNNER_TEMP/codex-cli" --no-save @openai/codex@0.177.4
           npm run check:schema -- --codex "$RUNNER_TEMP/codex-cli/node_modules/.bin/codex"
 
       - name: Pack release

@@ -12,7 +12,7 @@ See [testing](/guide/testing) for coverage and documentation checks.
 
 ## Regenerate the schema
 
-The checked-in schema is pinned in `src/protocol/schema-version.ts` to **codex-cli 0.167.0**. Provision that executable separately:
+The checked-in schema is pinned in `src/protocol/schema-version.ts` to **codex-cli 0.177.4**. Provision that executable separately:
 
 ```sh
 npm run check:schema -- --codex /absolute/path/to/pinned/codex
@@ -43,7 +43,7 @@ The site uses VitePress with the `/codex-sdk/` base path and local search. `buil
 
 ## CI and releases
 
-Pull requests and pushes to `main` run source/test checks, the 85% statement coverage gate, package builds, installed-tarball consumer checks, and documentation builds on Ubuntu with Node.js 22.19.0, 24, and 26. A separate Linux job checks schema regeneration using Codex CLI 0.167.0.
+Pull requests and pushes to `main` run source/test checks, the 85% statement coverage gate, package builds, installed-tarball consumer checks, and documentation builds on Ubuntu with Node.js 22.19.0, 24, and 26. A separate Linux job checks schema regeneration using Codex CLI 0.177.4.
 
 The `Publish to npm` workflow runs manually on `main`. Its version input must match the committed `package.json` version. It repeats the complete `check` gate, audits runtime dependencies, verifies the pinned schema, then packs the checked build with scripts disabled. It publishes that archive with provenance, without rebuilding it. A dependent job creates the GitHub tag and release only after npm publication succeeds. The workflow requests OIDC credentials rather than storing an npm token.
 

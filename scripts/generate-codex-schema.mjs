@@ -20,12 +20,14 @@ const responseTypeNameExceptions = {
   'account/gatewayOAuth/read': 'GatewayOAuthReadResponse',
   'account/logout': 'LogoutAccountResponse',
   'account/rateLimits/read': 'GetAccountRateLimitsResponse',
+  'account/securitySetup/read': 'GetAccountSecuritySetupResponse',
   'account/usage/read': 'GetAccountTokenUsageResponse',
   'account/workspaceMessages/read': 'GetWorkspaceMessagesResponse',
   'config/batchWrite': 'ConfigWriteResponse',
   'config/mcpServer/reload': 'McpServerRefreshResponse',
   'config/value/write': 'ConfigWriteResponse',
   'externalAgentConfig/import/readHistories': 'ExternalAgentConfigImportHistoriesReadResponse',
+  'modelProvider/default/set': 'ConfigWriteResponse',
 };
 
 function argument(name) {
@@ -137,7 +139,11 @@ function createMethodMap({
       throw new Error(`${requestTypeName} method ${methodType.literal.text} has no params property.`);
     }
     const method = methodType.literal.text;
-    const params = paramsProperty.type.getText(sourceAst);
+    // The map stores a required property, so carry optionality into its value type.
+    const declaredParams = paramsProperty.type.getText(sourceAst);
+    const params = paramsProperty.questionToken && !/\bundefined\b/.test(declaredParams)
+      ? `${declaredParams} | undefined`
+      : declaredParams;
     const paramsTypes = referencedTypeNames(paramsProperty.type, sourceAst);
     const responseName = responseTypeNameExceptions[method]
       ?? paramsTypes

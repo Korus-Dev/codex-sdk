@@ -35,4 +35,4 @@ The build produces ESM and declarations in `dist/`. Import runtime APIs from `@k
 
 Select an executable with `command` and optionally isolate its files and account with `codexHome`. See [discovery](/api/transports#executable-discovery) for the behavior when no command is supplied.
 
-The protocol is pinned to **codex-cli 0.167.0**. Provisioning or updating the CLI is separate from installing this package. See [schema generation](/guide/development#regenerate-the-schema) before changing the pin.
+The protocol is pinned to **codex-cli 0.177.4**. Provisioning or updating the CLI is separate from installing this package. See [schema generation](/guide/development#regenerate-the-schema) before changing the pin.

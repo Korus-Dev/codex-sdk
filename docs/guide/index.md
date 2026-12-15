@@ -48,4 +48,4 @@ Reach for this package when you need the protocol itself: a custom host, a bridg
 - [Understand the architecture](/guide/architecture)
 - [Browse the API reference](/api/)
 
-The checked-in schema is **codex-cli 0.167.0**, including experimental APIs. The running server determines which features are available.
+The checked-in schema is **codex-cli 0.177.4**, including experimental APIs. The running server determines which features are available.

@@ -26,18 +26,18 @@ else {
 }
 
 it('checks the pinned schema and both method maps using an explicit CLI', () => {
-  const { command, marker } = fixture('codex-cli 0.167.0');
+  const { command, marker } = fixture('codex-cli 0.177.4');
   const output = execFileSync(process.execPath, ['scripts/generate-codex-schema.mjs', '--check', '--codex', command], {
     cwd: root, encoding: 'utf8',
   });
-  expect(output).toContain('schema matches codex-cli 0.167.0');
+  expect(output).toContain('schema matches codex-cli 0.177.4');
   expect(readFileSync(marker, 'utf8')).toBe('yes');
 });
 
 it('rejects a mismatched CLI before generating or writing schema files', () => {
-  const { command, marker } = fixture('codex-cli 0.166.0');
+  const { command, marker } = fixture('codex-cli 0.167.0');
   expect(() => execFileSync(process.execPath, ['scripts/generate-codex-schema.mjs', '--check', '--codex', command], {
     cwd: root, stdio: 'pipe',
-  })).toThrow(/Expected codex-cli 0.167.0, received codex-cli 0.166.0/);
+  })).toThrow(/Expected codex-cli 0.177.4, received codex-cli 0.167.0/);
   expect(() => readFileSync(marker)).toThrow();
 });

@@ -18,7 +18,7 @@ Update the guide and API reference when public behavior changes. All reusable ex
 Verify the generated schema with the pinned CLI:
 
 ```sh
-npm run check:schema -- --codex /absolute/path/to/codex-0.167.0
+npm run check:schema -- --codex /absolute/path/to/codex-0.177.4
 ```
 
 This generates schema locally without authentication or provider turns. It does not change your global CLI.

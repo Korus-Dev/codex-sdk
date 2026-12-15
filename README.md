@@ -33,7 +33,7 @@ npm install @korus-dev/codex-sdk
 
 Requires **Node.js 22.19.0 or newer** and a separately installed Codex CLI. TypeScript projects also need `@types/node`. Use ESM (`"type": "module"` in your app's `package.json`).
 
-The generated protocol targets **Codex CLI 0.167.0**, including experimental APIs. Feature availability depends on the running server and its configuration.
+The generated protocol targets **Codex CLI 0.177.4**, including experimental APIs. Feature availability depends on the running server and its configuration.
 
 ## Your first conversation
 

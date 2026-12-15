@@ -26,6 +26,12 @@ Keep the same filters on each page and treat cursors as opaque. `archived: false
 
 `thread/read` is suitable for a history viewer. `thread/resume` loads or rejoins runtime state; use it when continuing work. Metadata-only reads and resumes avoid fetching an entire large history. Page turns with `thread/turns/list`, and page their item detail with `thread/items/list` using the returned `nextCursor`. A turn summary need not contain every item.
 
+## Read turn metadata
+
+With `experimentalApi` enabled, a summary from `thread/turns/list` can include steering inputs, attachment paths and web search links. The example above keeps the first page and uses `thread/metadata/list` to fetch the rest for the same thread and turn. Follow the cursor even when a page is empty.
+
+An empty result means the server found no records. If metadata is unavailable, load the original items with `thread/items/list`. This can happen for active turns or older history.
+
 ## Input and settings
 
 `turn/start` accepts generated `UserInput` variants, including text, images, skills, and mentions. Keep the discriminant (`type`) and required fields for each variant. Text input includes `text_elements: []` when no inline elements are present. For a turn-specific setting, use the fields on `TurnStartParams`; for thread defaults, use `ThreadStartParams` or `ThreadResumeParams`.

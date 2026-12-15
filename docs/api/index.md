@@ -42,4 +42,4 @@ Use `import type` for generated types; they have no runtime values. TypeScript p
 
 ## Protocol compatibility
 
-`codexSchemaCliVersion` identifies the checked-in schema, currently **codex-cli 0.167.0**. Types include experimental methods; the running Codex server decides which are available. Consult the [protocol inventory](/api/json-rpc) for all request and notification methods.
+`codexSchemaCliVersion` identifies the checked-in schema, currently **codex-cli 0.177.4**. Types include experimental methods; the running Codex server decides which are available. Consult the [protocol inventory](/api/json-rpc) for all request and notification methods.

@@ -3,6 +3,7 @@ import {
   codexSchemaCliVersion,
   type CodexAppServerMethodMap,
   type CodexServerRequestMethodMap,
+  type v2,
 } from '../src/protocol';
 
 describe('generated Codex app-server schema', () => {
@@ -17,5 +18,14 @@ describe('generated Codex app-server schema', () => {
       .toHaveProperty('turn');
     expectTypeOf<CodexServerRequestMethodMap['item/tool/requestUserInput']['params']>()
       .toHaveProperty('questions');
+  });
+
+  it('types requests whose response names differ from their methods', () => {
+    expectTypeOf<CodexAppServerMethodMap['account/securitySetup/read']['params']>()
+      .toBeUndefined();
+    expectTypeOf<CodexAppServerMethodMap['account/securitySetup/read']['result']>()
+      .toEqualTypeOf<v2.GetAccountSecuritySetupResponse>();
+    expectTypeOf<CodexAppServerMethodMap['modelProvider/default/set']['result']>()
+      .toEqualTypeOf<v2.ConfigWriteResponse>();
   });
 });

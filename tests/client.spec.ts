@@ -176,6 +176,24 @@ describe('CodexAppServerClient', () => {
     ]);
   });
 
+  it('allows optional voice settings parameters to be omitted or supplied', async () => {
+    const transport = new FakeTransport();
+    const client = new CodexAppServerClient(transport);
+    await client.start();
+
+    const defaults = client.request('account/voiceSettings/read');
+    const localized = client.request('account/voiceSettings/read', { spokenLanguage: 'fr' });
+    expect(transport.sent).toStrictEqual([
+      { id: 1, method: 'account/voiceSettings/read' },
+      { id: 2, method: 'account/voiceSettings/read', params: { spokenLanguage: 'fr' } },
+    ]);
+    transport.receive({ id: 1, result: { selected: 'a', voices: [] } });
+    transport.receive({ id: 2, result: { selected: 'b', voices: [] } });
+    expect((await defaults).selected).toBe('a');
+    expect((await localized).selected).toBe('b');
+    await client.close();
+  });
+
   it('matches typed responses and preserves remote error details', async () => {
     const transport = new FakeTransport();
     const client = new CodexAppServerClient(transport);
@@ -374,19 +392,19 @@ describe('CodexAppServerClient', () => {
     await client.start();
     const exactHandler = vi.fn(() => false);
     const anyHandler = vi.fn(() => false);
-    const removeExact = client.onServerRequest('currentTime/read', exactHandler);
+    const removeExact = client.onServerRequest('attestation/generate', exactHandler);
     const removeAny = client.onAnyServerRequest(anyHandler);
 
-    transport.receive({ id: 'first', method: 'currentTime/read', params: {} });
+    transport.receive({ id: 'first', method: 'attestation/generate', params: {} });
     await vi.waitFor(() => expect(anyHandler).toHaveBeenCalledOnce());
     removeExact();
     removeAny();
-    transport.receive({ id: 'second', method: 'currentTime/read', params: {} });
+    transport.receive({ id: 'second', method: 'attestation/generate', params: {} });
 
     await vi.waitFor(() => {
       expect(transport.sent).toContainEqual({
         id: 'second',
-        error: { code: -32601, message: 'Codex app-server request is not implemented: currentTime/read' },
+        error: { code: -32601, message: 'Codex app-server request is not implemented: attestation/generate' },
       });
     });
     expect(exactHandler).toHaveBeenCalledOnce();
@@ -559,20 +577,20 @@ describe('CodexAppServerClient', () => {
     const client = new CodexAppServerClient(transport);
     const notifications = vi.fn();
     const requests = vi.fn((_request, responder) => {
-      responder.resolve({ time: 'now' });
+      responder.resolve({ token: 'test' });
       return true;
     });
     client.onNotification(notifications);
-    client.onServerRequest('currentTime/read', requests);
+    client.onServerRequest('attestation/generate', requests);
     await client.start();
 
-    transport.receive({ id: 0, method: 'currentTime/read' });
-    transport.receive({ id: '', method: 'currentTime/read', params: undefined });
+    transport.receive({ id: 0, method: 'attestation/generate' });
+    transport.receive({ id: '', method: 'attestation/generate', params: undefined });
     transport.receive({ method: 'turn/started', params: { threadId: 't', turn: {} } });
     await vi.waitFor(() => expect(requests).toHaveBeenCalledTimes(2));
 
-    expect(transport.sent).toContainEqual({ id: 0, result: { time: 'now' } });
-    expect(transport.sent).toContainEqual({ id: '', result: { time: 'now' } });
+    expect(transport.sent).toContainEqual({ id: 0, result: { token: 'test' } });
+    expect(transport.sent).toContainEqual({ id: '', result: { token: 'test' } });
     expect(requests.mock.calls[0]?.[0]).not.toHaveProperty('params');
     expect(requests.mock.calls[1]?.[0]).toHaveProperty('params', undefined);
     expect(notifications).toHaveBeenCalledOnce();
